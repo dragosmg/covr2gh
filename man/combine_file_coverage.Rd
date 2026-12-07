@@ -24,5 +24,6 @@ a\code{tibble} with 4 columns:
 }
 }
 \description{
-Internal function: Combine head and base file-level coverage
+Combine head and base file-level coverage
 }
+\keyword{internal}

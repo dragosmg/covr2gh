@@ -24,3 +24,4 @@ a markdown table as a string
 Adds a total row, make column names more readable. Then transforms it to
 markdown which gets collapsed into a single string.
 }
+\keyword{internal}

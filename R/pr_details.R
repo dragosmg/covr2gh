@@ -19,7 +19,7 @@
 #'   * `pr_html_url`: the URL to the PR HTML branch
 #'   * `diff_url`: the diff URL
 #'
-#' @dev
+#' @keywords internal
 #'
 #' @examples
 #' \dontrun{
@@ -162,7 +162,7 @@ extract_added_lines <- function(diff_text) {
 #'   * lines_covered: number of added (?) - maybe modified - lines covered by
 #'   unit tests
 #'
-#' @dev
+#' @keywords internal
 get_diff_line_coverage <- function(
     pr_details,
     head_coverage

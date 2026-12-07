@@ -33,3 +33,4 @@ coverage_summary <- compose_coverage_summary(
 )
 }
 }
+\keyword{internal}
