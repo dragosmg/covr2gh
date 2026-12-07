@@ -1,11 +1,13 @@
-test_that("get_pr_details() works", {
-    skip_if_offline()
-    expect_snapshot(
-        get_pr_details(
-            repo = "dragosmg/covr2ghdemo", # nolint
-            pr_number = 2
+httptest2::with_mock_dir("get_pr_details", {
+    test_that("get_pr_details() works", {
+        # skip_if_offline()
+        expect_snapshot(
+            get_pr_details(
+                repo = "dragosmg/covr2ghdemo", # nolint
+                pr_number = 2
+            )
         )
-    )
+    })
 })
 
 test_that("get_pr_details() complains with incorrect inputs", {

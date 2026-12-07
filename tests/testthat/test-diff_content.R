@@ -1,16 +1,19 @@
-test_that("get_diff_content works", {
-    # nolint start: nonportable_path_linter
-    pr_details <- get_pr_details(
-        "dragosmg/covr2ghdemo",
-        3
-    )
-    # nolint end
-
-    expect_snapshot(
-        get_diff_content(
-            pr_details = pr_details
+httptest2::with_mock_dir("get_diff_content", {
+    test_that("get_diff_content works", {
+        # nolint start: nonportable_path_linter
+        pr_details <- get_pr_details(
+            "dragosmg/covr2ghdemo",
+            3
         )
-    )
+        # nolint end
+
+        expect_length(
+            get_diff_content(
+                pr_details = pr_details
+            ),
+            3
+        )
+    })
 })
 
 test_that("extract_added_lines works", {

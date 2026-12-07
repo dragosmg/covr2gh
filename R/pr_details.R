@@ -39,7 +39,10 @@ get_pr_details <- function(
     )
 
     pr_info <- glue::glue("GET {pr_api_url}") |>
-        gh::gh()
+        # gh::gh()
+        httr2::request() |>
+        httr2::req_perform() |>
+        httr2::resp_body_json()
 
     output <- structure(
         list(

@@ -19,7 +19,7 @@
 #' }
 get_diff_content <- function(pr_details) {
     check_pr_details(pr_details)
-
+    # browser()
     # the endpoint can be used to compare branches. once the PR is merged and
     # the head is deleted it returns a 404. comparing commits can be used, but
     # the separation between commit hashes is 2-dots (`..`), not 3
@@ -34,8 +34,13 @@ get_diff_content <- function(pr_details) {
     )
 
     # TODO tryCatch
-    reply <- glue::glue("GET {req_url}") |>
-        gh::gh()
+    # reply <- glue::glue("GET {req_url}") |>
+    #     gh::gh()
+
+    reply2 <- httr2::request(req_url) |>
+        httr2::req_perform() |>
+        httr2::resp_body_json() |>
+        purrr::keep_at("files")
 
     # get the patch element and use filename as name
     pull_patch <- function(x) {
@@ -44,13 +49,19 @@ get_diff_content <- function(pr_details) {
         output
     }
 
-    output <- reply$files |>
+    # output <- reply$files |>
+    #     purrr::keep(\(x) stringr::str_starts(x$filename, "R/|src/")) |>
+    #     purrr::discard(\(x) stringr::str_ends(x$filename, ".rda")) |>
+    #     purrr::map(pull_patch) |>
+    #     purrr::list_flatten()
+
+    output2 <- reply2$files |>
         purrr::keep(\(x) stringr::str_starts(x$filename, "R/|src/")) |>
         purrr::discard(\(x) stringr::str_ends(x$filename, ".rda")) |>
         purrr::map(pull_patch) |>
         purrr::list_flatten()
 
-    output
+    output2
 }
 
 # input is the output of get_diff_content
