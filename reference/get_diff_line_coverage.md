@@ -31,7 +31,7 @@ get_diff_line_coverage(pr_details, head_coverage)
 - head_coverage:
 
   (coverage) active / current branch (`HEAD`) coverage. The output of
-  [`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md)
+  [`covr::package_coverage()`](https://covr.r-lib.org/reference/package_coverage.html)
   on the head branch.
 
 ## Value

@@ -4,7 +4,7 @@ Sets up a [GitHub Actions](https://github.com/features/actions) workflow
 that calculates and reports test coverage:
 
 - uses
-  [`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md).
+  [`covr::package_coverage()`](https://covr.r-lib.org/reference/package_coverage.html).
 
 - on a *pull request*:
 

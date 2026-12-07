@@ -19,14 +19,14 @@ compose_comment(
 - head_coverage:
 
   (coverage) active / current branch (`HEAD`) coverage. The output of
-  [`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md)
+  [`covr::package_coverage()`](https://covr.r-lib.org/reference/package_coverage.html)
   on the head branch.
 
 - base_coverage:
 
   (coverage) base / target branch coverage (coverage for the branch
   merging into). The output of
-  [`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md)
+  [`covr::package_coverage()`](https://covr.r-lib.org/reference/package_coverage.html)
   on the base branch.
 
 - repo:
