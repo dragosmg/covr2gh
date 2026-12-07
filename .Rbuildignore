@@ -14,3 +14,8 @@
 ^dev$
 ^doc$
 ^Meta$
+^man/line_cov_to_md.Rd
+^man/get_diff_line_coverage.Rd
+^man/get_pr_details.Rd
+^man/combine_file_coverage.Rd
+^man/compose_coverage_summary.Rd

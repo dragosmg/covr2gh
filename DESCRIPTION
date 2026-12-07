@@ -34,7 +34,7 @@ VignetteBuilder:
     knitr,
     quarto
 Config/Needs/website: rmarkdown, quarto
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/markdown: true
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE, roclets = c("collate", "rd", "namespace"))
