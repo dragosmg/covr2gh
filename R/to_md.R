@@ -79,7 +79,7 @@ file_cov_to_md <- function(file_cov_delta, align = "lrrcc") {
 #'
 #' @returns a markdown table as a string
 #'
-#' @noRd
+#' @dev
 line_cov_to_md <- function(
     line_cov_delta,
     align = "lrrrl"
