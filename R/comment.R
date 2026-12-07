@@ -108,8 +108,8 @@ post_comment <- function(
         update <- FALSE
     }
 
-    # posting a new comment vs updating an existing one is accomplished by
-    # using different endpoints
+    # posting a new comment vs updating an existing one requires using different
+    # endpoints
 
     if (update) {
         # endpoint for updating an existing one
@@ -122,9 +122,12 @@ post_comment <- function(
             "https://api.github.com/repos/{repo}/issues/{pr_number}/comments"
         )
     }
-
+    # browser()
     response <- glue::glue("POST {api_url}") |>
         gh::gh(body = body)
+    # httr2::request() |>
+    # httr2::req_body_raw(body) |>
+    # httr2::req_perform()
 
     invisible(response)
 }
